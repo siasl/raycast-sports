@@ -1,6 +1,6 @@
 # Sports Tracker for Raycast
 
-Follow teams, check scores and track fantasy leagues in Raycast, with a menu bar widget.
+Follow teams, check scores and track fantasy leagues in Raycast, with root-search widgets and a menu bar command.
 
 ## Commands
 
@@ -11,7 +11,17 @@ Follow teams, check scores and track fantasy leagues in Raycast, with a menu bar
 | **Scoreboard** | Live, upcoming and final games for any league. Use ⌘[ / ⌘] to change the day. Followed teams are starred. |
 | **Fantasy Leagues** | Your matchup score and record for each league; open one for all matchups and standings. |
 | **Add Fantasy League** | Connect a Sleeper, ESPN, Yahoo or Fleaflicker league. |
-| **Sports Widget** | Menu bar widget that refreshes every 5 minutes. It shows a live game first, then your fantasy matchup, then your next game. |
+| **Sports Menu Bar** | Menu bar command that refreshes every 5 minutes. Its title shows a live game first, then your fantasy matchup, then your next game. |
+
+## Widgets
+
+Add these to the top of Raycast's root search from **Manage Widgets**. Each refreshes every 5 minutes while Raycast is hidden.
+
+| Widget | What it shows |
+| --- | --- |
+| **My Teams** | One tile per followed team: the live score or next game, and its record. Live games come first. |
+| **Fantasy Matchups** | Your score against your opponent in each league, green when you're ahead and red when you're behind. |
+| **League Scores** | Today's games for one league, with teams you follow first. Pick the league in Widget Settings. |
 
 ## Data sources
 

@@ -5,7 +5,10 @@
   "description": "Follow pro and college teams, check live scores, and track fantasy leagues from Sleeper, ESPN, Yahoo and Fleaflicker. Includes a menu bar widget.",
   "icon": "extension-icon.png",
   "author": "silashowe",
-  "categories": ["News", "Fun"],
+  "categories": [
+    "News",
+    "Fun"
+  ],
   "license": "MIT",
   "commands": [
     {
@@ -45,9 +48,9 @@
     },
     {
       "name": "menu-bar",
-      "title": "Sports Widget",
+      "title": "Sports Menu Bar",
       "subtitle": "Sports Tracker",
-      "description": "Live scores, upcoming games and fantasy matchups in the menu bar. Refreshes every 5 minutes.",
+      "description": "Live scores, upcoming games and fantasy matchups in the macOS menu bar. Refreshes every 5 minutes.",
       "mode": "menu-bar",
       "interval": "5m",
       "preferences": [
@@ -59,10 +62,22 @@
           "required": false,
           "default": "auto",
           "data": [
-            { "title": "Live game first, then fantasy, then next game", "value": "auto" },
-            { "title": "First followed team", "value": "team" },
-            { "title": "First fantasy matchup", "value": "fantasy" },
-            { "title": "Icon only", "value": "none" }
+            {
+              "title": "Live game first, then fantasy, then next game",
+              "value": "auto"
+            },
+            {
+              "title": "First followed team",
+              "value": "team"
+            },
+            {
+              "title": "First fantasy matchup",
+              "value": "fantasy"
+            },
+            {
+              "title": "Icon only",
+              "value": "none"
+            }
           ]
         },
         {
@@ -73,6 +88,102 @@
           "type": "checkbox",
           "required": false,
           "default": true
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "followed-teams",
+      "title": "My Teams",
+      "description": "Live scores and the next game for each team you follow.",
+      "interval": "5m"
+    },
+    {
+      "name": "fantasy-matchups",
+      "title": "Fantasy Matchups",
+      "description": "Your current matchup score in each fantasy league you've added.",
+      "interval": "5m"
+    },
+    {
+      "name": "league-scores",
+      "title": "League Scores",
+      "description": "Live, upcoming and final games for one league. Teams you follow come first.",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "league",
+          "title": "League",
+          "description": "Which league's scores to show.",
+          "type": "dropdown",
+          "required": false,
+          "default": "football/nfl",
+          "data": [
+            {
+              "title": "NFL",
+              "value": "football/nfl"
+            },
+            {
+              "title": "NBA",
+              "value": "basketball/nba"
+            },
+            {
+              "title": "MLB",
+              "value": "baseball/mlb"
+            },
+            {
+              "title": "NHL",
+              "value": "hockey/nhl"
+            },
+            {
+              "title": "WNBA",
+              "value": "basketball/wnba"
+            },
+            {
+              "title": "College Football",
+              "value": "football/college-football"
+            },
+            {
+              "title": "Men's College Basketball",
+              "value": "basketball/mens-college-basketball"
+            },
+            {
+              "title": "Women's College Basketball",
+              "value": "basketball/womens-college-basketball"
+            },
+            {
+              "title": "MLS",
+              "value": "soccer/usa.1"
+            },
+            {
+              "title": "NWSL",
+              "value": "soccer/usa.nwsl"
+            },
+            {
+              "title": "Premier League",
+              "value": "soccer/eng.1"
+            },
+            {
+              "title": "La Liga",
+              "value": "soccer/esp.1"
+            },
+            {
+              "title": "Bundesliga",
+              "value": "soccer/ger.1"
+            },
+            {
+              "title": "Serie A",
+              "value": "soccer/ita.1"
+            },
+            {
+              "title": "Ligue 1",
+              "value": "soccer/fra.1"
+            },
+            {
+              "title": "UEFA Champions League",
+              "value": "soccer/uefa.champions"
+            }
+          ]
         }
       ]
     }

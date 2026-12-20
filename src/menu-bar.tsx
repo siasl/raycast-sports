@@ -11,66 +11,19 @@ import {
   Keyboard,
 } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
-import { fetchTeamDetail, Game, gameLine, TeamDetail } from "./api/espn";
-import { fetchSnapshot, FantasySnapshot, formatPoints, myMatchup, resolveMatchup } from "./api/fantasy";
-import { leagueByKey } from "./lib/leagues";
-import { FantasyLeagueConfig, FollowedTeam, getFantasyLeagues, getFollowedTeams } from "./lib/storage";
+import { Game, gameLine } from "./api/espn";
+import { LeagueRow, loadLeagueRows, loadTeamRows, TeamRow } from "./lib/summary";
 
-interface TeamRow {
-  team: FollowedTeam;
-  detail?: TeamDetail;
-}
-interface LeagueRow {
-  league: FantasyLeagueConfig;
-  snap?: FantasySnapshot;
-  line?: string;
-  diff?: number;
-}
-
-async function loadWidget(showFantasy: boolean): Promise<{ teams: TeamRow[]; leagues: LeagueRow[] }> {
-  const [followed, leagues] = await Promise.all([getFollowedTeams(), showFantasy ? getFantasyLeagues() : []]);
-
-  const teams = await Promise.all(
-    followed.map(async (team): Promise<TeamRow> => {
-      const league = leagueByKey(team.leagueKey);
-      if (!league) return { team };
-      try {
-        return { team, detail: await fetchTeamDetail(league, team.teamId) };
-      } catch {
-        return { team };
-      }
-    }),
-  );
-
-  const leagueRows = await Promise.all(
-    leagues.map(async (league): Promise<LeagueRow> => {
-      try {
-        const snap = await fetchSnapshot(league);
-        const m = myMatchup(snap, league.myTeamId);
-        if (!m) return { league, snap };
-        const [me, opp] = resolveMatchup(m, snap, league.myTeamId);
-        if (!me || !opp) return { league, snap };
-        const short = (name?: string) => (name && name.length > 14 ? `${name.slice(0, 13)}…` : (name ?? "?"));
-        return {
-          league,
-          snap,
-          line: `${short(me.team?.name)} ${formatPoints(me.score)}–${formatPoints(opp.score)} ${short(opp.team?.name)}`,
-          diff: me.score - opp.score,
-        };
-      } catch {
-        return { league };
-      }
-    }),
-  );
-
-  return { teams, leagues: leagueRows };
+async function loadMenu(showFantasy: boolean): Promise<{ teams: TeamRow[]; leagues: LeagueRow[] }> {
+  const [teams, leagues] = await Promise.all([loadTeamRows(), showFantasy ? loadLeagueRows() : []]);
+  return { teams, leagues };
 }
 
 const logo = (url?: string): Image.ImageLike | undefined => (url ? { source: url, fallback: Icon.Trophy } : undefined);
 
 export default function MenuBar() {
   const { titleSource = "auto", showFantasy = true } = getPreferenceValues<Preferences.MenuBar>();
-  const { data, isLoading, revalidate } = useCachedPromise(loadWidget, [showFantasy], { keepPreviousData: true });
+  const { data, isLoading, revalidate } = useCachedPromise(loadMenu, [showFantasy], { keepPreviousData: true });
 
   const teams = data?.teams ?? [];
   const leagues = data?.leagues ?? [];
@@ -176,7 +129,7 @@ export default function MenuBar() {
         <MenuBarExtra.Item title="My Teams" icon={Icon.Star} onAction={launch("my-teams")} />
         <MenuBarExtra.Item title="Scoreboard" icon={Icon.List} onAction={launch("scoreboard")} />
         <MenuBarExtra.Item title="Fantasy Leagues" icon={Icon.Trophy} onAction={launch("fantasy-leagues")} />
-        <MenuBarExtra.Item title="Configure Widget…" icon={Icon.Gear} onAction={openCommandPreferences} />
+        <MenuBarExtra.Item title="Configure Menu Bar…" icon={Icon.Gear} onAction={openCommandPreferences} />
       </MenuBarExtra.Section>
     </MenuBarExtra>
   );
