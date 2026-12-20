@@ -75,6 +75,11 @@ export default function FantasyLeagues() {
               });
             }
             if (me) accessories.push({ text: recordString(me), tooltip: "Your record" });
+            if (snap && !snap.inSeason)
+              accessories.push({
+                tag: { value: "Offseason", color: Color.SecondaryText },
+                tooltip: "Hidden from the widgets and menu bar",
+              });
             if (s && "error" in s)
               accessories.push({ icon: { source: Icon.Warning, tintColor: Color.Orange }, tooltip: s.error });
 

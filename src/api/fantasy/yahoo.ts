@@ -165,6 +165,7 @@ export async function fetchYahooSnapshot(cfg: FantasyLeagueConfig): Promise<Fant
 
   return {
     leagueName: String(standingsLeague.name ?? cfg.name),
+    inSeason: num(standingsLeague.is_finished) !== 1 && standingsLeague.draft_status === "postdraft",
     week: num(scoreboard.week ?? standingsLeague.current_week) || undefined,
     teams,
     matchups,

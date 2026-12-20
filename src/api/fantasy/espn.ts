@@ -32,7 +32,12 @@ interface RawLeague {
   id: number;
   seasonId: number;
   scoringPeriodId?: number;
-  status?: { currentMatchupPeriod?: number; isActive?: boolean };
+  status?: {
+    currentMatchupPeriod?: number;
+    isActive?: boolean;
+    latestScoringPeriod?: number;
+    finalScoringPeriod?: number;
+  };
   settings?: { name?: string };
   members?: { id: string; displayName?: string; firstName?: string; lastName?: string }[];
   teams?: RawTeam[];
@@ -68,6 +73,15 @@ export function findMyEspnTeam(league: RawLeague): string | undefined {
   const swid = espnSwid.toUpperCase();
   const team = league.teams?.find((t) => t.owners?.some((o) => o.toUpperCase() === swid));
   return team ? String(team.id) : undefined;
+}
+
+function espnInSeason(league: RawLeague): boolean {
+  const s = league.status;
+  if (!s || s.isActive === false) return false;
+  if (s.latestScoringPeriod !== undefined && s.finalScoringPeriod !== undefined) {
+    return s.latestScoringPeriod <= s.finalScoringPeriod;
+  }
+  return true;
 }
 
 export function espnLeagueName(league: RawLeague) {
@@ -109,6 +123,7 @@ export async function fetchEspnSnapshot(cfg: FantasyLeagueConfig): Promise<Fanta
   const site = ESPN_GAMES.find((g) => g.value === cfg.sport)?.site ?? "football";
   return {
     leagueName: espnLeagueName(league),
+    inSeason: espnInSeason(league),
     week: period,
     teams,
     matchups,

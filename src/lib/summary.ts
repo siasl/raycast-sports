@@ -40,9 +40,10 @@ export function shortName(name: string | undefined, max = 14): string {
   return name.length > max ? `${name.slice(0, max - 1)}…` : name;
 }
 
-export async function loadLeagueRows(): Promise<LeagueRow[]> {
+/** With `inSeasonOnly`, leagues that are before their draft or past their season are left out. Leagues that fail to load stay, so errors are visible. */
+export async function loadLeagueRows(inSeasonOnly = false): Promise<LeagueRow[]> {
   const leagues = await getFantasyLeagues();
-  return Promise.all(
+  const rows = await Promise.all(
     leagues.map(async (league): Promise<LeagueRow> => {
       try {
         const snap = await fetchSnapshot(league);
@@ -63,4 +64,5 @@ export async function loadLeagueRows(): Promise<LeagueRow[]> {
       }
     }),
   );
+  return inSeasonOnly ? rows.filter((r) => !r.snap || r.snap.inSeason) : rows;
 }

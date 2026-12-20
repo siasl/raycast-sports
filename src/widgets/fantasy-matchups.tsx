@@ -31,7 +31,7 @@ function itemProps(row: LeagueRow) {
 }
 
 export default function FantasyMatchupsWidget() {
-  const { data = [], isLoading } = useCachedPromise(loadLeagueRows, [], { keepPreviousData: true });
+  const { data = [], isLoading } = useCachedPromise(loadLeagueRows, [true], { keepPreviousData: true });
   // Leagues with a live matchup first.
   const rows = [...data].sort((a, b) => Number(!!b.me && !!b.opp) - Number(!!a.me && !!a.opp)).slice(0, 12);
 
@@ -46,7 +46,10 @@ export default function FantasyMatchupsWidget() {
         </ActionPanel>
       }
     >
-      <Widget.EmptyState title="No fantasy leagues" subtitle="Run Add Fantasy League to connect one." />
+      <Widget.EmptyState
+        title="No fantasy leagues in season"
+        subtitle="Leagues show up here from their draft until their season ends."
+      />
       {rows.map((row) => {
         const props = itemProps(row);
         const week = row.snap?.week;

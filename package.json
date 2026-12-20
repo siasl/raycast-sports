@@ -95,9 +95,20 @@
   "widgets": [
     {
       "name": "followed-teams",
-      "title": "My Teams",
-      "description": "Live scores and the next game for each team you follow.",
-      "interval": "5m"
+      "title": "My Teams & Fantasy",
+      "description": "Live scores and the next game for each team you follow, plus your current fantasy matchup scores.",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "showFantasy",
+          "title": "Fantasy",
+          "label": "Show fantasy matchup scores",
+          "description": "Add a tile for your matchup in each fantasy league that's in season.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
     },
     {
       "name": "fantasy-matchups",

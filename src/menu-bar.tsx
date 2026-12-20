@@ -15,7 +15,7 @@ import { Game, gameLine } from "./api/espn";
 import { LeagueRow, loadLeagueRows, loadTeamRows, TeamRow } from "./lib/summary";
 
 async function loadMenu(showFantasy: boolean): Promise<{ teams: TeamRow[]; leagues: LeagueRow[] }> {
-  const [teams, leagues] = await Promise.all([loadTeamRows(), showFantasy ? loadLeagueRows() : []]);
+  const [teams, leagues] = await Promise.all([loadTeamRows(), showFantasy ? loadLeagueRows(true) : []]);
   return { teams, leagues };
 }
 

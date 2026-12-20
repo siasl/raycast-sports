@@ -129,6 +129,8 @@ export async function fetchSleeperSnapshot(cfg: FantasyLeagueConfig): Promise<Fa
 
   return {
     leagueName: league.name,
+    // Sleeper statuses: pre_draft, drafting, in_season, post_season, complete.
+    inSeason: isCurrent && (league.status === "in_season" || league.status === "post_season"),
     week,
     teams,
     matchups,

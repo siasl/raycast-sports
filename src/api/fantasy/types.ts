@@ -25,6 +25,8 @@ export interface FantasyMatchup {
 
 export interface FantasySnapshot {
   leagueName: string;
+  /** False before the draft and after the season (or playoffs) end. */
+  inSeason: boolean;
   /** Current week / matchup period */
   week?: number;
   teams: FantasyTeam[];

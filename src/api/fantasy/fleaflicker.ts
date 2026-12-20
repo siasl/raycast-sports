@@ -57,7 +57,10 @@ export async function fetchFleaflickerSnapshot(cfg: FantasyLeagueConfig): Promis
   const q = `sport=${cfg.sport}&league_id=${cfg.leagueId}`;
   const [standings, board] = await Promise.all([
     getJson<{ league?: { name?: string }; divisions?: { teams: RawTeam[] }[] }>(`${API}/FetchLeagueStandings?${q}`),
-    getJson<{ schedulePeriod?: { value?: number }; games?: RawGame[] }>(`${API}/FetchLeagueScoreboard?${q}`),
+    getJson<{
+      schedulePeriod?: { value?: number; containsNow?: boolean; low?: { isNow?: boolean } };
+      games?: RawGame[];
+    }>(`${API}/FetchLeagueScoreboard?${q}`),
   ]);
 
   const teams: FantasyTeam[] = (standings.divisions ?? []).flatMap((d) =>
@@ -85,6 +88,8 @@ export async function fetchFleaflickerSnapshot(cfg: FantasyLeagueConfig): Promis
 
   return {
     leagueName: standings.league?.name ?? cfg.name,
+    // Only a season in progress has a scoring period that contains today.
+    inSeason: !!(board.schedulePeriod?.containsNow || board.schedulePeriod?.low?.isNow),
     week: board.schedulePeriod?.value,
     teams,
     matchups,

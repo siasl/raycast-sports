@@ -19,8 +19,10 @@ Add these to the top of Raycast's root search from **Manage Widgets**. Each refr
 
 | Widget | What it shows |
 | --- | --- |
-| **My Teams** | One tile per followed team: the live score or next game, and its record. Live games come first. |
-| **Fantasy Matchups** | Your score against your opponent in each league, green when you're ahead and red when you're behind. |
+| **My Teams & Fantasy** | One tile per followed team (live score or next game, and record), plus a tile with your score in each fantasy league that's in season. Live games come first. The fantasy tiles can be turned off in Widget Settings. |
+| **Fantasy Matchups** | Your score against your opponent in each league that's in season, green when you're ahead and red when you're behind. |
+
+Leagues before their draft or after their season ends are hidden from the widgets and the menu bar. They still appear in **Fantasy Leagues**, tagged Offseason.
 | **League Scores** | Today's games for one league, with teams you follow first. Pick the league in Widget Settings. |
 
 ## Data sources
