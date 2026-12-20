@@ -1,0 +1,50 @@
+# Sports Tracker for Raycast
+
+Follow teams, check scores and track fantasy leagues in Raycast, with a menu bar widget.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| **My Teams** | Record, standing, and the live or next game for each team you follow. Reorder with ⌘⌥↑/↓. |
+| **Find Teams** | Search teams by league and follow them. |
+| **Scoreboard** | Live, upcoming and final games for any league. Use ⌘[ / ⌘] to change the day. Followed teams are starred. |
+| **Fantasy Leagues** | Your matchup score and record for each league; open one for all matchups and standings. |
+| **Add Fantasy League** | Connect a Sleeper, ESPN, Yahoo or Fleaflicker league. |
+| **Sports Widget** | Menu bar widget that refreshes every 5 minutes. It shows a live game first, then your fantasy matchup, then your next game. |
+
+## Data sources
+
+| Source | Covers | Setup |
+| --- | --- | --- |
+| ESPN site API | NFL, NBA, MLB, NHL, WNBA, NCAA football and basketball, MLS, NWSL, Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Champions League | None |
+| Sleeper | Football and basketball fantasy | Your username |
+| ESPN Fantasy | Football, basketball, baseball, hockey | League ID. Private leagues also need the `espn_s2` and `SWID` cookies in preferences. |
+| Fleaflicker | Football, basketball, baseball, hockey | League ID or account email |
+| Yahoo Fantasy | Football, basketball, baseball, hockey | Your own Yahoo app (see below) |
+
+The ESPN site API is public but undocumented, so ESPN can change it without notice.
+
+### Yahoo setup
+
+1. Create an app at <https://developer.yahoo.com/apps/create/> with **Fantasy Sports → Read** permission.
+2. Set the redirect URI to `https://raycast.com/redirect?packageName=Extension`.
+3. Paste the Client ID and Client Secret into the extension preferences.
+4. Run **Add Fantasy League**, choose Yahoo, and sign in when your browser opens.
+
+### Private ESPN leagues
+
+Log in at fantasy.espn.com, open your browser's developer tools, and copy the `espn_s2` and `SWID` cookies into the extension preferences. When `SWID` is set, your team is detected automatically. For other providers, use **Set as My Team** in a league's standings.
+
+## Adding more leagues
+
+Add an entry to `src/lib/leagues.ts`. Any league ESPN serves at `site.api.espn.com/apis/site/v2/sports/{sport}/{league}` works.
+
+## Development
+
+```sh
+npm install
+npm run dev     # loads the extension into Raycast
+npm run build
+npm run lint
+```
