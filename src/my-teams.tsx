@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Color, Icon, List, Keyboard } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { fetchTeamDetail, TeamDetail } from "./api/espn";
-import { gameMarkdown, matchupTitle, teamIcon } from "./components/game";
+import { matchupTitle, scorelineMarkdown, teamIcon } from "./components/game";
 import { TeamSchedule } from "./components/TeamSchedule";
 import { useFollowedTeams } from "./lib/hooks";
 import { openCommand } from "./lib/launch";
@@ -63,7 +63,7 @@ export default function MyTeams() {
           `## ${t.name}`,
           detail?.record ? `**${detail.record}**${detail.standing ? ` · ${detail.standing}` : ""}` : "",
           "",
-          game ? gameMarkdown(game) : "_No upcoming game scheduled._",
+          game ? scorelineMarkdown(game) : "_No upcoming game scheduled._",
         ].join("\n");
 
         return (
@@ -91,6 +91,7 @@ export default function MyTeams() {
                     )}
                     {game && <List.Item.Detail.Metadata.Label title="Status" text={game.detail} />}
                     {game?.broadcast && <List.Item.Detail.Metadata.Label title="TV" text={game.broadcast} />}
+                    {game?.venue && <List.Item.Detail.Metadata.Label title="Venue" text={game.venue} />}
                   </List.Item.Detail.Metadata>
                 }
               />
