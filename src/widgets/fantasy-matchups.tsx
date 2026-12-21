@@ -15,8 +15,9 @@ function itemProps(row: LeagueRow) {
   const leagueName = row.snap?.leagueName ?? row.league.name;
   if (row.me && row.opp) {
     return {
-      title: `${formatPoints(row.me.score)}–${formatPoints(row.opp.score)} vs ${shortName(row.opp.team?.name, 18)}`,
-      subtitle: leagueName,
+      // Kept short: the card can be a third of the window wide, and the score must stay readable.
+      title: `${formatPoints(row.me.score)}–${formatPoints(row.opp.score)}`,
+      subtitle: `vs ${shortName(row.opp.team?.name, 18)} · ${leagueName}`,
       icon: { source: Icon.CircleFilled, tintColor: scoreColor(row.diff) },
     };
   }
@@ -69,10 +70,13 @@ export default function FantasyMatchupsWidget() {
             key={row.league.key}
             id={row.league.key}
             {...props}
-            accessories={[
-              ...(week ? [{ text: `Wk ${week}` }] : []),
-              { text: PROVIDERS[row.league.provider].title, tooltip: row.error },
-            ]}
+            accessories={
+              row.error
+                ? [{ icon: { source: Icon.Warning, tintColor: Color.Orange }, tooltip: row.error }]
+                : week
+                  ? [{ text: `Wk ${week}`, tooltip: PROVIDERS[row.league.provider].title }]
+                  : []
+            }
             actions={
               <ActionPanel>
                 {row.snap?.url ? (
